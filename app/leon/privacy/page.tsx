@@ -1,12 +1,15 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import fs from "fs";
 import path from "path";
 import { renderMarkdown } from "@/lib/markdown";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy - Leon",
-  description: "Privacy Policy for Leon, an AI-powered meme generation application by Just Because Labs.",
-};
+  description:
+    "Privacy Policy for Leon, an AI-powered meme generation application by Just Because Labs.",
+  path: "/leon/privacy",
+});
 
 export default function PrivacyPage() {
   const filePath = path.join(process.cwd(), "content/leon/privacy.md");

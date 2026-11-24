@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "AI Development Services",
+  description:
+    "AI code generation, LLM integration, AI consulting and legacy code modernization from Just Because Labs.",
+  path: "/services",
+});
+
 export default function Services() {
   return (
     <div className="min-h-screen py-20">

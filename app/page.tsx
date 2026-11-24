@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+import { pageMetadata, siteDescription } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: "Just Because Labs", description: siteDescription, path: "/" }),
+  title: { absolute: "Just Because Labs | AI-Powered Apps and AI Development" },
+};
+
 export default function Home() {
   return (
     <div>
@@ -14,6 +22,9 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/story" className="px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full hover:from-purple-600 hover:to-pink-700 transition-all transform hover:scale-105">
                 Our Vibe Story
+              </a>
+              <a href="/portfolio" className="px-8 py-3 border border-purple-500 rounded-full hover:bg-purple-500/20 transition-all">
+                Our Apps
               </a>
               <a href="/services" className="px-8 py-3 border border-purple-500 rounded-full hover:bg-purple-500/20 transition-all">
                 AI Services

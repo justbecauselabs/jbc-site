@@ -1,12 +1,15 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import fs from "fs";
 import path from "path";
 import { renderMarkdown } from "@/lib/markdown";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy - Aardvark",
-  description: "Privacy Policy for Aardvark, a dictation-first productivity application by Just Because Labs.",
-};
+  description:
+    "Privacy Policy for Aardvark, a dictation-first productivity application by Just Because Labs.",
+  path: "/aardvark/privacy",
+});
 
 export default function PrivacyPage() {
   const filePath = path.join(process.cwd(), "content/aardvark/privacy.md");

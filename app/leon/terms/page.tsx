@@ -1,12 +1,15 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import fs from "fs";
 import path from "path";
 import { renderMarkdown } from "@/lib/markdown";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service - Leon",
-  description: "Terms of Service for Leon, an AI-powered meme generation application by Just Because Labs.",
-};
+  description:
+    "Terms of Service for Leon, an AI-powered meme generation application by Just Because Labs.",
+  path: "/leon/terms",
+});
 
 export default function TermsPage() {
   const filePath = path.join(process.cwd(), "content/leon/terms.md");

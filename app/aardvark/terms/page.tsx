@@ -1,12 +1,15 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import fs from "fs";
 import path from "path";
 import { renderMarkdown } from "@/lib/markdown";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service - Aardvark",
-  description: "Terms of Service for Aardvark, a dictation-first productivity application by Just Because Labs.",
-};
+  description:
+    "Terms of Service for Aardvark, a dictation-first productivity application by Just Because Labs.",
+  path: "/aardvark/terms",
+});
 
 export default function TermsPage() {
   const filePath = path.join(process.cwd(), "content/aardvark/terms.md");

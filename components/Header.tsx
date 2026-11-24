@@ -16,6 +16,8 @@ export default function Header() {
           
           <button
             className="md:hidden"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -27,6 +29,7 @@ export default function Header() {
             <ul className="flex flex-col md:flex-row gap-6 p-6 md:p-0">
               <li><Link href="/" className="hover:text-purple-400 transition-colors">Home</Link></li>
               <li><Link href="/story" className="hover:text-purple-400 transition-colors">Our Story</Link></li>
+              <li><Link href="/portfolio" className="hover:text-purple-400 transition-colors">Portfolio</Link></li>
               <li><Link href="/services" className="hover:text-purple-400 transition-colors">Services</Link></li>
               <li><Link href="/contact" className="hover:text-purple-400 transition-colors">Contact</Link></li>
             </ul>

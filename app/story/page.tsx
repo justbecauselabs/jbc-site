@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Our Story",
+  description:
+    "How three friends started Just Because Labs to build AI-powered apps and help teams code with AI.",
+  path: "/story",
+});
+
 export default function Story() {
   return (
     <div className="min-h-screen py-20">
