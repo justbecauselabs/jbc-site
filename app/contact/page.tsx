@@ -1,47 +1,55 @@
 "use client";
 
 import { useState } from "react";
+import { companyName, contactEmail, privacyPolicyUrl, termsUrl } from "@/lib/site";
+
+const topics = ["Tote", "REMi", "Greens", "Business or partnerships", "Press", "Something else"];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
-    vibeLevel: "high"
+    topic: topics[0],
   });
 
+  // The site has no backend, so the form opens the visitor's email app with the message filled in.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert("Thanks for reaching out! We'll vibe with you soon. 🚀");
+    const subject = `${formData.topic}: message from ${formData.name}`;
+    const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <div className="min-h-screen py-20">
       <div className="container mx-auto px-6">
         <h1 className="text-5xl font-bold mb-12 text-center bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-          Let&apos;s Connect
+          Contact us
         </h1>
-        
+
         <div className="max-w-4xl mx-auto">
           <p className="text-xl text-center text-gray-300 mb-12">
-            Ready to elevate your development experience? Hit us up and let&apos;s create something amazing together. 
-            We respond faster to high-vibe inquiries.
+            Questions about Tote, REMi, Greens or the company? Email us at{" "}
+            <a href={`mailto:${contactEmail}`} className="text-purple-400 hover:text-purple-300 transition-colors">
+              {contactEmail}
+            </a>
+            , or use the form below.
           </p>
 
           <div className="grid md:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-2xl font-semibold mb-6">Get In Touch</h2>
+              <h2 className="text-2xl font-semibold mb-6">Send us a message</h2>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">Your Name</label>
+                  <label htmlFor="name" className="block text-sm font-medium mb-2">Your name</label>
                   <input
                     type="text"
                     id="name"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg focus:border-purple-500 focus:outline-none transition-colors"
-                    placeholder="John Vibe"
+                    placeholder="Jane Smith"
                     required
                   />
                 </div>
@@ -54,23 +62,22 @@ export default function Contact() {
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg focus:border-purple-500 focus:outline-none transition-colors"
-                    placeholder="john@vibes.com"
+                    placeholder="jane@example.com"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="vibeLevel" className="block text-sm font-medium mb-2">Current Vibe Level</label>
+                  <label htmlFor="topic" className="block text-sm font-medium mb-2">Topic</label>
                   <select
-                    id="vibeLevel"
-                    value={formData.vibeLevel}
-                    onChange={(e) => setFormData({...formData, vibeLevel: e.target.value})}
+                    id="topic"
+                    value={formData.topic}
+                    onChange={(e) => setFormData({...formData, topic: e.target.value})}
                     className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg focus:border-purple-500 focus:outline-none transition-colors"
                   >
-                    <option value="low">Low (Help needed ASAP)</option>
-                    <option value="medium">Medium (Room for improvement)</option>
-                    <option value="high">High (Let&apos;s collaborate)</option>
-                    <option value="transcendent">Transcendent (On our wavelength)</option>
+                    {topics.map((topic) => (
+                      <option key={topic} value={topic}>{topic}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -81,7 +88,7 @@ export default function Contact() {
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                     className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg focus:border-purple-500 focus:outline-none transition-colors h-32 resize-none"
-                    placeholder="Tell us about your project and how we can help elevate your vibes..."
+                    placeholder="How can we help?"
                     required
                   />
                 </div>
@@ -90,41 +97,51 @@ export default function Contact() {
                   type="submit"
                   className="w-full px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-600 rounded-lg hover:from-purple-600 hover:to-pink-700 transition-all transform hover:scale-[1.02]"
                 >
-                  Send Vibes
+                  Write email
                 </button>
+                <p className="text-sm text-gray-400">This opens your email app with your message filled in.</p>
               </form>
             </div>
 
             <div className="space-y-8">
               <div>
-                <h2 className="text-2xl font-semibold mb-6">Other Ways to Vibe</h2>
-                
+                <h2 className="text-2xl font-semibold mb-6">Contact details</h2>
+
                 <div className="space-y-4">
                   <div className="bg-gradient-to-r from-purple-900/20 to-transparent p-6 rounded-xl border border-purple-500/20">
                     <h3 className="font-semibold mb-2">Email</h3>
-                    <p className="text-gray-300">vibes@justbecauselabs.com</p>
+                    <a href={`mailto:${contactEmail}`} className="text-gray-300 hover:text-purple-400 transition-colors">
+                      {contactEmail}
+                    </a>
                   </div>
 
                   <div className="bg-gradient-to-r from-pink-900/20 to-transparent p-6 rounded-xl border border-pink-500/20">
-                    <h3 className="font-semibold mb-2">Discord</h3>
-                    <p className="text-gray-300">JustBecauseVibes#1337</p>
+                    <h3 className="font-semibold mb-2">App support</h3>
+                    <p className="text-gray-300">For help with Tote, REMi or Greens, email us and say which app you use.</p>
                   </div>
 
                   <div className="bg-gradient-to-r from-purple-900/20 to-transparent p-6 rounded-xl border border-purple-500/20">
-                    <h3 className="font-semibold mb-2">Office Hours</h3>
-                    <p className="text-gray-300">Whenever the vibes are right</p>
-                    <p className="text-sm text-gray-400 mt-1">(Usually 10 PM - 4 AM PST)</p>
+                    <h3 className="font-semibold mb-2">Company</h3>
+                    <p className="text-gray-300">{companyName}</p>
+                    <p className="text-sm text-gray-400 mt-1">An Ohio limited liability company</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-black/50 p-6 rounded-xl border border-white/10">
-                <h3 className="font-semibold mb-3">Emergency Vibe Support</h3>
+                <h3 className="font-semibold mb-3">Privacy and legal</h3>
                 <p className="text-gray-300 text-sm mb-3">
-                  If you&apos;re experiencing a critical vibe emergency (e.g., production bug at 3 AM, 
-                  existential coding crisis, or severe burnout), we offer 24/7 emergency support.
+                  For privacy questions or to ask us to delete your data, email {contactEmail}.
                 </p>
-                <p className="text-purple-400 font-mono text-sm">VIBE-911-HELP</p>
+                <p className="text-sm">
+                  <a href={privacyPolicyUrl} className="text-purple-400 hover:text-purple-300 transition-colors">
+                    Privacy Policy
+                  </a>
+                  <span className="text-gray-500"> · </span>
+                  <a href={termsUrl} className="text-purple-400 hover:text-purple-300 transition-colors">
+                    Terms
+                  </a>
+                </p>
               </div>
             </div>
           </div>

@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           Just Because Labs
         </div>
         <div style={{ fontSize: 40, marginTop: 24, color: "#d1d5db" }}>
-          AI-powered apps: Tote, REMi and Greens
+          Makers of Tote, REMi and Greens
         </div>
       </div>
     ),

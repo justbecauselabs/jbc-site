@@ -28,9 +28,9 @@ export default function Header() {
           <div className={`${isMenuOpen ? 'block' : 'hidden'} md:block absolute md:relative top-full left-0 w-full md:w-auto bg-black/90 md:bg-transparent`}>
             <ul className="flex flex-col md:flex-row gap-6 p-6 md:p-0">
               <li><Link href="/" className="hover:text-purple-400 transition-colors">Home</Link></li>
-              <li><Link href="/story" className="hover:text-purple-400 transition-colors">Our Story</Link></li>
+              <li><Link href="/story" className="hover:text-purple-400 transition-colors">About</Link></li>
               <li><Link href="/portfolio" className="hover:text-purple-400 transition-colors">Portfolio</Link></li>
-              <li><Link href="/services" className="hover:text-purple-400 transition-colors">Services</Link></li>
+              <li><Link href="/services" className="hover:text-purple-400 transition-colors">What we do</Link></li>
               <li><Link href="/contact" className="hover:text-purple-400 transition-colors">Contact</Link></li>
             </ul>
           </div>
