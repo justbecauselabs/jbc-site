@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { pageMetadata, siteDescription } from "@/lib/site";
+import Image from "next/image";
+import { pageMetadata, products, siteDescription } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: "Just Because Labs", description: siteDescription, path: "/" }),
   title: { absolute: "Just Because Labs | AI-Powered Apps and AI Development" },
 };
+
+const tote = products.find((product) => product.slug === "tote")!;
 
 export default function Home() {
   return (
@@ -59,6 +62,41 @@ export default function Home() {
               <p className="text-gray-400">Let AI write the code while you focus on what matters: maintaining peak vibes.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12">Featured App</h2>
+          <a
+            href={tote.url}
+            target="_blank"
+            rel="noopener"
+            className="group grid overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-900/30 to-transparent transition-all hover:border-purple-500/50 md:grid-cols-2"
+          >
+            <div className="relative aspect-[1200/630] w-full overflow-hidden bg-black/40 md:aspect-auto md:min-h-[300px]">
+              <Image
+                src={tote.image}
+                alt={`${tote.name}: ${tote.tagline}`}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-8 md:p-10">
+              <h3 className="text-3xl font-semibold">{tote.name}</h3>
+              <p className="mt-2 text-xl text-purple-300">{tote.tagline}</p>
+              <p className="mt-4 text-gray-400">{tote.description}</p>
+              <span className="mt-6 text-pink-400 group-hover:text-pink-300">
+                Get {tote.name} at {new URL(tote.url).host} ↗
+              </span>
+            </div>
+          </a>
+          <p className="mt-8 text-center">
+            <a href="/portfolio" className="text-purple-400 hover:text-purple-300 transition-colors">
+              See all our work →
+            </a>
+          </p>
         </div>
       </section>
 
