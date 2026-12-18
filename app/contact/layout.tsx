@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Just Because Labs about AI development, app projects or our products.",
+    "Contact Just Because Labs LLC about Tote, REMi, Greens or the company.",
   path: "/contact",
 });
 

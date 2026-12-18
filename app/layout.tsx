@@ -3,12 +3,12 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { companyName, contactEmail, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Just Because Labs | AI-Powered Apps and AI Development",
+    default: siteTitle,
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
@@ -31,11 +31,11 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Just Because Labs LLC",
+  name: companyName,
   alternateName: siteName,
   url: siteUrl,
   logo: `${siteUrl}/icon`,
-  email: "vibes@justbecauselabs.com",
+  email: contactEmail,
 };
 
 const websiteJsonLd = {

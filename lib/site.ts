@@ -1,7 +1,13 @@
 export const siteUrl = "https://www.justbecauselabs.com";
 export const siteName = "Just Because Labs";
 export const siteDescription =
-  "Just Because Labs is a small studio building AI-powered apps, including Tote, REMi and Greens, and helping teams ship with AI.";
+  "Just Because Labs LLC is a small US software company that makes consumer apps, including Tote, REMi and Greens.";
+export const siteTitle = "Just Because Labs | Makers of Tote, REMi and Greens";
+export const companyName = "Just Because Labs LLC";
+export const contactEmail = "chris@justbecauselabs.com";
+// The company has no privacy policy or terms of its own yet, so the site links Tote's.
+export const privacyPolicyUrl = "https://tote.fyi/privacy";
+export const termsUrl = "https://tote.fyi/terms";
 
 export type Product = {
   slug: string;
@@ -24,7 +30,7 @@ export const products: Product[] = [
     url: "https://tote.fyi",
     image: "https://tote.fyi/images/tote-og-default.jpg",
     category: "LifestyleApplication",
-    platforms: "iPhone and iPad",
+    platforms: "iPhone, iPad, Mac, Android and the web",
   },
   {
     slug: "remi",
